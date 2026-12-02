@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d4d">
+  <title>IT Help Desk | Marshall High School</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Marshall High School IT Help Desk home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span><strong>Marshall High School</strong><small>Technology Services</small></span>
+      </a>
+      <div class="header-tools">
+        <span class="header-label">IT HELP DESK</span>
+        <div class="view-switch" role="group" aria-label="Choose a help desk side">
+          <button type="button" class="view-switch-button" id="it-side-button" aria-pressed="true" aria-controls="it-view">IT team</button>
+          <button type="button" class="view-switch-button" id="teacher-side-button" aria-pressed="false" aria-controls="teacher-view">Teacher</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow" id="page-eyebrow">TECHNOLOGY SUPPORT</p>
+        <h1 id="page-title">IT Help Desk</h1>
+        <p class="intro-copy" id="page-description">Manage technology support requests for our school.</p>
+      </div>
+      <a class="button button-primary new-request-link" href="#new-request">＋ New request</a>
+    </section>
+
+    <div id="it-view">
+      <section class="stats-grid" aria-label="Ticket counts by status" id="stats">
+        <div class="stat-card"><span class="stat-label">All requests</span><strong id="count-total">—</strong></div>
+        <div class="stat-card"><span class="status-dot dot-open"></span><span class="stat-label">Open</span><strong id="count-open">—</strong></div>
+        <div class="stat-card"><span class="status-dot dot-progress"></span><span class="stat-label">In progress</span><strong id="count-progress">—</strong></div>
+        <div class="stat-card"><span class="status-dot dot-waiting"></span><span class="stat-label">Waiting</span><strong id="count-waiting">—</strong></div>
+        <div class="stat-card"><span class="status-dot dot-resolved"></span><span class="stat-label">Resolved</span><strong id="count-resolved">—</strong></div>
+      </section>
+
+      <section class="dashboard panel" aria-labelledby="requests-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">SERVICE QUEUE</p><h2 id="requests-title" tabindex="-1">Support requests</h2></div>
+          <span class="queue-count" id="queue-count" aria-live="polite"></span>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="search">Search requests</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search by ticket, teacher, room, device…" autocomplete="off">
+          </div>
+          <div class="filter-wrap">
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option>Open</option><option>In Progress</option><option>Waiting</option><option>Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div id="ticket-list" class="ticket-list" aria-live="polite" aria-busy="true">
+          <div class="state-message">Loading support requests…</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="request-panel panel" id="teacher-view" aria-labelledby="request-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">TEACHER REQUEST FORM</p><h2 id="request-title">Submit an IT request</h2></div>
+        <span class="required-hint">* Required</span>
+      </div>
+      <p class="form-intro">Tell us what’s going on and our technology team will follow up.</p>
+      <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+      <form id="request-form">
+        <div class="form-grid">
+          <div class="field"><label for="teacher_name">Your name <span>*</span></label><input id="teacher_name" name="teacher_name" maxlength="100" autocomplete="name" required></div>
+          <div class="field"><label for="email">School email <span>*</span></label><input id="email" name="email" type="email" maxlength="254" placeholder="you@marshallhs.example" autocomplete="email" required></div>
+          <div class="field"><label for="location">Room or location <span>*</span></label><input id="location" name="location" maxlength="120" placeholder="e.g. Room 214 or Library" required></div>
+          <div class="field"><label for="device">Device or system <span>*</span></label><input id="device" name="device" maxlength="120" placeholder="e.g. Laptop, projector, Wi-Fi" required></div>
+          <div class="field"><label for="category">Issue category <span>*</span></label><select id="category" name="category" required><option value="">Choose a category</option><option>Hardware</option><option>Projector</option><option>Network</option><option>Software</option><option>Other</option></select></div>
+          <div class="field"><label for="priority">Priority <span>*</span></label><select id="priority" name="priority" required><option value="">Choose a priority</option><option>Low</option><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+          <div class="field field-wide"><label for="description">Describe the issue <span>*</span></label><textarea id="description" name="description" rows="4" maxlength="2000" placeholder="What happened? Include any steps that help us understand the problem." required></textarea><small>Up to 2,000 characters.</small></div>
+        </div>
+        <div class="form-actions"><span class="privacy-note">Please don’t include student information.</span><button class="button button-primary" id="submit-button" type="submit">Submit request</button></div>
+      </form>
+    </section>
+    <footer>Marshall High School · Fictional demonstration help desk</footer>
+    <p id="view-announcement" class="sr-only" aria-live="polite"></p>
+  </main>
+</body>
+</html>
